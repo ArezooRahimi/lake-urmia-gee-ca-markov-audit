@@ -20,7 +20,9 @@ Cellular Automata-Markov (CA-Markov) models are widely used to project land-use 
 
 ## 2018 vs. 2026 Map Preview
 
-![Side-by-side 7-class Harmonized Sentinel-2 LULC comparison between July-August 2018 and July-August 2026](figures/preview_2018_vs_2026_lulc.jpg)
+| July-August 2018 Baseline (Harmonized Sentinel-2) | July-August 2026 Mid-Term Audit (90.29% OA, Kappa = 0.8867) |
+| :---: | :---: |
+| ![2018 Baseline LULC](figures/Fig_02a_GEE_Sentinel2_2018_Baseline_7Class_Map.jpg) | ![2026 Audit LULC](figures/Fig_02c_GEE_Sentinel2_2026_Audit_7Class_Map.jpg) |
 
 *Comparison of the 7-class Google Earth Engine Harmonized Sentinel-2 classification across the extended Miandoab and southern Lake Urmia bounding box (`2,886.73 km2`). See also the [2022 drought map](figures/Fig_02b_GEE_Sentinel2_2022_Drought_7Class_Map.jpg), the [2032 CA-Markov baseline map](figures/Fig_01_CAMarkov_2032_Projection_Miandoab.png), and the [2018-2026 area comparison chart](figures/Fig_03_GEE_Audit_Class_Area_Comparison_Chart.png).*
 
@@ -57,21 +59,20 @@ Cellular Automata-Markov (CA-Markov) models are widely used to project land-use 
 
 ## Repository Contents
 
-- `scripts/gee_sentinel2_audit_2018_2026.js` - Reproducible Google Earth Engine (JavaScript API) audit script.
-- `scripts/gee_app_split_panel_2018_vs_2026.js` - Split-panel swipe viewer script published as a 1-click GEE Web App.
+- `scripts/gee_app_split_panel_2018_vs_2026.js` - Complete reproducible Google Earth Engine (JavaScript API) classification pipeline (2018, 2022, and 2026) and split-panel swipe viewer published as a 1-click GEE Web App.
 - `data/` - Public transition tables (`Table_01`, `Table_02`, `Table_03`), area chart CSV, and methodology notes.
-- `figures/` - Preview comparison image, 2032 projection map, 2018/2022/2026 classified maps, false-color composite, and area bar chart (PNG and SVG).
+- `figures/` - 2032 projection map, 2018/2022/2026 classified maps, 2026 false-color NIR-R-G composite, and area bar chart (PNG and SVG).
 
 ---
 
-## How to Run the Google Earth Engine Scripts
+## How to Run the Google Earth Engine Script
 
 All code runs exclusively in the **Google Earth Engine JavaScript API** with public optical datasets (`COPERNICUS/S2_SR_HARMONIZED` and `USGS/SRTMGL1_003`). No local software installation is needed.
 
 1. **Quick inspection (no account needed):** Click the [Interactive GEE Web App](https://gen-lang-client-0825000610.projects.earthengine.app/view/lake-urmia-lulc-audit) link above to swipe between 2018, 2022, and 2026 layers.
 2. **Full reproducibility (free GEE account):**
    - Open [code.earthengine.google.com](https://code.earthengine.google.com/).
-   - Create a new script file, copy the contents of `scripts/gee_sentinel2_audit_2018_2026.js` (or `scripts/gee_app_split_panel_2018_vs_2026.js`), and paste it into the editor.
+   - Create a new script file, copy the contents of `scripts/gee_app_split_panel_2018_vs_2026.js`, and paste it into the editor.
    - Click **Run**. The script filters July 1 to August 31 (`<10%` cloud cover), applies the Sentinel-2 Scene Classification Layer mask (SCL classes 3, 8, 9, and 10), scales reflectance by `1e-4`, builds median composites, computes NDVI, NDWI, NDBI, SI, four-band brightness (`BRIGHT`), and SRTM slope, and applies the top-down 7-class decision tree across the `2,886.73 km2` bounding box.
 
 ---
